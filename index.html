@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 Corner Embed Viewer</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background:#111; color:white; overflow:hidden; }
+    .controls {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.8); padding: 10px 20px; border-radius: 10px;
+      z-index: 100; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    input { width: 280px; padding: 8px; border-radius: 5px; border: none; }
+    button { padding: 8px 16px; background: #ff0000; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #cc0000; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: 100vh;
+      gap: 4px;
+    }
+    .quad {
+      background: #222;
+      position: relative;
+    }
+    .quad iframe {
+      width: 100%; height: 100%; border: none;
+    }
+    .label {
+      position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.7);
+      padding: 4px 10px; border-radius: 4px; font-size: 14px; z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <input type="text" id="url1" placeholder="Paste embed link 1 (top-left)" />
+    <input type="text" id="url2" placeholder="Paste embed link 2 (top-right)" />
+    <input type="text" id="url3" placeholder="Paste embed link 3 (bottom-left)" />
+    <input type="text" id="url4" placeholder="Paste embed link 4 (bottom-right)" />
+    <button onclick="loadAll()">Load All 4</button>
+    <button onclick="toggleFullscreen()">Go Fullscreen</button>
+  </div>
+
+  <div class="grid">
+    <div class="quad"><div class="label">1 - Top Left</div><iframe id="frame1"></iframe></div>
+    <div class="quad"><div class="label">2 - Top Right</div><iframe id="frame2"></iframe></div>
+    <div class="quad"><div class="label">3 - Bottom Left</div><iframe id="frame3"></iframe></div>
+    <div class="quad"><div class="label">4 - Bottom Right</div><iframe id="frame4"></iframe></div>
+  </div>
+
+  <script>
+    function loadAll() {
+      document.getElementById('frame1').src = document.getElementById('url1').value.trim();
+      document.getElementById('frame2').src = document.getElementById('url2').value.trim();
+      document.getElementById('frame3').src = document.getElementById('url3').value.trim();
+      document.getElementById('frame4').src = document.getElementById('url4').value.trim();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Optional: Press Enter in any input to load
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') loadAll();
+      });
+    });
+  </script>
+</body>
+</html>
